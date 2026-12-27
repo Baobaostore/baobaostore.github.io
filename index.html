@@ -60,7 +60,8 @@ main.wrap{padding-top:44px;padding-bottom:20px}
 .prod+.prod{margin-top:44px}
 .prod-top{display:flex;flex-direction:column;gap:14px;margin:0 0 18px}
 .prod-msg{font:700 12px/1.3 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d)}
-.prod-tit{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:-8px}
+.prod-izq{display:flex;flex-direction:column;gap:6px}
+.prod-tit{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .prod-h{font-family:Fraunces,serif;font-weight:900;font-size:44px;line-height:1;letter-spacing:-.02em;margin:0}
 .prod-cnt{font:600 14px/1 Inter;color:var(--muted);white-space:nowrap}
 .promo-info{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e7d3c4;border-radius:16px;padding:12px 14px;font:500 15px/1.35 Inter;max-width:640px}
@@ -237,6 +238,45 @@ form{display:flex;flex-direction:column;gap:14px}
   .tag{top:8px;font-size:9.5px;padding:6px 6px}.tag.liq{left:8px;letter-spacing:.04em}.tag.ult{right:8px;font-size:10px;padding:6px 7px}
   .dots{bottom:8px;padding:4px 7px;gap:4px}.dots i{width:6px;height:6px}.dots i.on{width:14px}
 }
+/* ── Computadora ── */
+.bar-r{display:flex;align-items:center;gap:26px}
+.menu{display:none}
+.info3{display:none}
+@media (min-width:900px){
+  .wrap{max-width:1200px;padding:0 40px}
+  .bar{height:72px;border-bottom:1px solid rgba(244,244,233,.12)}
+  .menu{display:flex;gap:26px}
+  .menu a{color:var(--cream);text-decoration:none;font:600 14px/1 Inter;border:0;padding:6px 0}
+  .menu a:hover{color:#e5a57d}
+  .hero{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;padding-top:34px;padding-bottom:38px}
+  .hero-txt{flex:1 1 auto;min-width:0}
+  .steps{flex:none;width:320px;display:flex;flex-direction:column;gap:12px;margin:0;padding:18px 20px;border:0;background:var(--navy-2);border-radius:18px}
+  .steps li{font-size:15px;gap:12px}.steps b{width:30px;height:30px}
+  main.wrap{padding-top:52px}
+  .prod-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:end;gap:20px 40px}
+  .prod-tit{justify-content:flex-start;gap:18px}
+  .prod-h{font-size:60px}
+  .prod-msg{font-size:12.5px;letter-spacing:.16em}
+  .prod-cnt{font-size:15px}
+  .promo-info{max-width:none}
+  .filtros{grid-column:1/-1;flex-wrap:wrap;gap:10px;padding-bottom:20px;border-bottom:1px solid #e2dfcf}
+  .filtros button{min-height:44px;padding:0 18px;font-size:14.5px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+  .card{border-radius:22px}
+  .name{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 10px}
+  .name h3{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .price{display:contents}
+  .price small{grid-column:1/-1;text-align:left;margin-top:0}
+  .help{display:none}
+  .info3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;scroll-margin-top:20px}
+  .info3 div{background:#fff;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+  .info3 b{font:800 15px/1.25 Inter}
+  .info3 span{font:500 14px/1.4 Inter;color:var(--muted)}
+  .info3 a{font:700 14px/1.4 Inter;color:var(--navy)}
+  footer{margin-top:56px}
+  .foot-in{flex-direction:row;flex-wrap:wrap;justify-content:space-between;padding:30px 40px}
+  .foot-in .how{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -247,7 +287,10 @@ form{display:flex;flex-direction:column;gap:14px}
 <header>
   <div class="wrap bar">
     <img src="img/logo_largo_crema_sobre_navy.png" alt="Bao Bao Store">
-    <a id="topWa" href="#" target="_blank" rel="noopener">¿Dudas? WhatsApp</a>
+    <div class="bar-r">
+      <nav class="menu" id="menu" aria-label="Tienda"></nav>
+      <a id="topWa" href="#" target="_blank" rel="noopener">¿Dudas? WhatsApp</a>
+    </div>
   </div>
   <div class="wrap hero">
    <div class="hero-txt">
@@ -255,8 +298,8 @@ form{display:flex;flex-direction:column;gap:14px}
     <h1>Elige tu estilo y pídelo en un minuto.</h1>
     <p class="envio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Envíos a todo el Perú a través de Shalom</p>
     <nav id="accesos" class="accesos" aria-label="Productos" hidden></nav>
-    <ol class="steps" aria-label="Cómo comprar"><li><b>1</b>Elige estilo y talla</li><li><b>2</b>Deja tus datos</li><li><b>3</b>Yapea y listo</li></ol>
    </div>
+   <ol class="steps" aria-label="Cómo comprar"><li><b>1</b>Elige estilo y talla</li><li><b>2</b>Deja tus datos</li><li><b>3</b>Yapea y listo</li></ol>
   </div>
 </header>
 
@@ -266,6 +309,11 @@ form{display:flex;flex-direction:column;gap:14px}
   <div class="help">
     <span>¿No sabes qué talla elegir o quieres más de 10 productos?</span>
     <a id="helpWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a>
+  </div>
+  <div class="info3" id="ayuda">
+    <div><b>Paga con Yape o Plin</b><span>Al terminar tu pedido te mostramos el número para yapear.</span></div>
+    <div><b>Envío Shalom a todo el Perú</b><span>Aprox. S/&nbsp;9 de 2 a 3 prendas. Te confirmamos el monto exacto por WhatsApp.</span></div>
+    <div><b>¿Dudas con la talla o más de 10 prendas?</b><a id="ayudaWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a></div>
   </div>
 </main>
 <footer>
@@ -392,6 +440,7 @@ function pintarEncabezado(){
   const acc = $('#accesos');
   acc.hidden = prods.length < 2;
   acc.innerHTML = prods.map(p => `<a href="#${idSec(p.nombre)}">${esc(p.nombre)}</a>`).join('');
+  $('#menu').innerHTML = prods.map(p => `<a href="#${idSec(p.nombre)}">${esc(p.nombre)}</a>`).join('') + '<a href="#ayuda">Envíos y pagos</a>';
 }
 
 /** Color del estilo: la última palabra del nombre web (Modelo + Color). */
@@ -410,8 +459,10 @@ function pintarGrilla(){
     const estilos = ESTILOS.filter(e => e.producto === p.nombre);
     const colores = [...new Set(estilos.map(colorDe))].filter(Boolean);
     sec.innerHTML = `<div class="prod-top">
+        <div class="prod-izq">
         ${p.mensaje ? `<div class="prod-msg">${esc(p.mensaje)}</div>` : ''}
         <div class="prod-tit"><h2 class="prod-h">${esc(p.nombre)}</h2><span class="prod-cnt">${estilos.length} ${estilos.length === 1 ? 'estilo' : 'estilos'} · ${sol(p.precio)}</span></div>
+        </div>
         ${p.promo ? `<p class="promo-info"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><span><strong>Promo:</strong> llevando ${p.promo.desde} o más ${esc(p.nombre.toLowerCase())} pagas <strong class="p">${sol(p.promo.precio)} c/u</strong>. Puedes mezclar estilos y tallas.</span></p>` : ''}
         ${colores.length > 1 ? `<div class="filtros" role="group" aria-label="Filtrar por color">${['', ...colores].map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${!c}"><span class="dot" style="background:${c ? (PUNTOS[c] || '#A6A296') : 'var(--navy)'}"></span>${c ? esc(c[0].toUpperCase() + c.slice(1)) : 'Todos'}</button>`).join('')}</div>` : ''}
       </div><div class="grid"></div>`;
@@ -685,7 +736,7 @@ function pintarListo(codigo, tot, pedido, resumen){
 /* ── Inicio ── */
 (async function(){
   const wa = waLink('Hola Bao Bao 🎄 Tengo una consulta sobre sus productos.');
-  ['#topWa','#helpWa','#footWa'].forEach(s => { if (wa) $(s).href = wa; else $(s).style.display = 'none'; });
+  ['#topWa','#helpWa','#footWa','#ayudaWa'].forEach(s => { if (wa) $(s).href = wa; else $(s).style.display = 'none'; });
   try {
     aplicarCatalogo(await cargarStock());
     $('#estado').remove();
