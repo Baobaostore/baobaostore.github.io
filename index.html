@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bao Bao Store · Liquidación post-Navidad</title>
-<meta name="description" content="Liquidación post-Navidad: últimas unidades de pantalones Bao Bao. Pide en un minuto, paga con Yape y te lo enviamos por Shalom a todo el Perú.">
+<title>Bao Bao Store · Tienda online</title>
+<meta name="description" content="Elige tu estilo y tu talla, pide en un minuto y paga con Yape. Enviamos por Shalom a todo el Perú.">
 <meta name="theme-color" content="#192743">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bao Bao Store">
-<meta property="og:title" content="Bao Bao Store · Liquidación post-Navidad 🎄">
-<meta property="og:description" content="Últimas unidades de la temporada. 3 o más a S/ 20 c/u, paga con Yape y envío Shalom aprox. S/ 9 a todo el Perú.">
+<meta property="og:title" content="Bao Bao Store · Tienda online">
+<meta property="og:description" content="Elige, pide en un minuto y paga con Yape. Envío Shalom a todo el Perú.">
 <meta property="og:url" content="https://baobaostore.github.io/">
 <meta property="og:image" content="https://baobaostore.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -54,8 +54,16 @@ header{background:var(--navy);color:var(--cream)}
 
 /* ── Grilla ── */
 main{padding:28px 0 20px}
-.prod+.prod{margin-top:40px}
-.prod-h{font-family:Fraunces,serif;font-weight:900;font-size:30px;margin:0 0 14px}
+.prod{scroll-margin-top:12px;padding-top:6px}
+.prod+.prod{margin-top:44px}
+.prod-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px}
+.prod-h{font-family:Fraunces,serif;font-weight:900;font-size:32px;line-height:1;margin:0;width:100%}
+.prod-msg{font:700 12px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--terra-d)}
+.prod-top .promo{margin:0}
+.accesos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.accesos[hidden]{display:none}
+.accesos a{font:700 14px/1 Inter;color:var(--cream);text-decoration:none;border:1.5px solid rgba(244,244,233,.45);padding:10px 16px;border-radius:999px}
+.accesos a:hover{background:var(--cream);color:var(--navy)}
 .nofoto{flex:0 0 100%;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--cream);font:900 28px Fraunces,serif}
 .mini-n{width:56px;height:70px;border-radius:8px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
@@ -179,7 +187,8 @@ form{display:flex;flex-direction:column;gap:14px}
   .eyebrow{font-size:10.5px;letter-spacing:.14em}
   .hero h1{font-size:31px;margin:8px 0 6px}
   .hero p{display:none}
-  .promo{margin-top:12px}.promo-i{font-size:13.5px;padding:8px 14px 8px 8px}
+  .promo-i{font-size:13.5px;padding:8px 14px 8px 8px}
+  .prod-h{font-size:27px}.prod-top{margin-bottom:12px}.accesos{margin-top:12px}.accesos a{font-size:13px;padding:8px 13px}
   .steps{margin-top:10px;gap:6px}.steps span{font-size:12px;padding:7px 10px}
   main{padding-top:18px}
 }
@@ -239,10 +248,10 @@ form{display:flex;flex-direction:column;gap:14px}
   </div>
   <div class="wrap hero">
    <div class="hero-txt">
-    <div class="eyebrow">Liquidación post-Navidad · Últimas unidades</div>
-    <h1>Liquidación post‑Navidad: quedan las últimas.</h1>
-    <p>Cerramos la temporada con lo que queda en stock. Elige tu estilo, págalo con Yape y te lo enviamos por Shalom a todo el Perú (aprox.&nbsp;S/&nbsp;9).</p>
-    <div id="promo" class="promo" hidden></div>
+    <div class="eyebrow">Bao Bao Store · Tienda online</div>
+    <h1>Elige tu estilo y pídelo en un minuto.</h1>
+    <p>Mira qué tallas quedan, arma tu pedido y págalo con Yape. Enviamos por Shalom a todo el Perú (aprox.&nbsp;S/&nbsp;9).</p>
+    <nav id="accesos" class="accesos" aria-label="Productos" hidden></nav>
     <div class="steps"><span><b>1</b>Elige estilo y talla</span><span><b>2</b>Deja tus datos</span><span><b>3</b>Yapea y listo</span></div>
    </div>
    <div class="collage" id="collage" aria-hidden="true"></div>
@@ -373,21 +382,32 @@ function ajustarCarritoAlStock(){
   return cambio;
 }
 
-function pintarPromos(){
-  const el = $('#promo');
-  const conPromo = Object.values(PRODUCTOS).filter(p => p.promo);
-  el.hidden = !conPromo.length;
-  el.innerHTML = conPromo.map(p => `<span class="promo-i"><i>PROMO</i><span>${Object.keys(PRODUCTOS).length > 1 ? esc(p.nombre) + ': llévate' : 'Llévate'} ${p.promo.desde} o más a <b>${sol(p.promo.precio)}</b> c/u</span></span>`).join('');
+const idSec = nombre => 'p-' + nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+
+/** Encabezado: accesos a cada sección (solo si hay 2 o más productos) y collage con una foto de cada uno. */
+function pintarEncabezado(){
+  const prods = Object.values(PRODUCTOS);
+  const acc = $('#accesos');
+  acc.hidden = prods.length < 2;
+  acc.innerHTML = prods.map(p => `<a href="#${idSec(p.nombre)}">${esc(p.nombre)}</a>`).join('');
+  const primeras = prods.map(p => ESTILOS.find(e => e.producto === p.nombre && e.fotos[0])).filter(Boolean);
+  const fotos = primeras.concat(ESTILOS.filter(e => e.fotos[0] && !primeras.includes(e))).slice(0, 3);
+  $('#collage').innerHTML = fotos.map(e => `<img src="${esc(foto(e.fotos[0]))}" alt="">`).join('');
 }
 
 function pintarGrilla(){
   const cont = $('#grid');
   cont.innerHTML = '';
-  const varios = Object.keys(PRODUCTOS).length > 1;
   Object.values(PRODUCTOS).forEach(p => {
     const sec = document.createElement('section');
     sec.className = 'prod';
-    sec.innerHTML = varios ? `<h2 class="prod-h">${esc(p.nombre)}</h2><div class="grid"></div>` : '<div class="grid"></div>';
+    sec.id = idSec(p.nombre);
+    sec.setAttribute('aria-label', p.nombre);
+    sec.innerHTML = `<div class="prod-top">
+        ${p.mensaje ? `<div class="prod-msg">${esc(p.mensaje)}</div>` : ''}
+        <h2 class="prod-h">${esc(p.nombre)}</h2>
+        ${p.promo ? `<div class="promo"><span class="promo-i"><i>PROMO</i><span>Llévate ${p.promo.desde} o más a <b>${sol(p.promo.precio)}</b> c/u</span></span></div>` : ''}
+      </div><div class="grid"></div>`;
     const grid = sec.querySelector('.grid');
     ESTILOS.filter(e => e.producto === p.nombre).forEach(e => grid.appendChild(tarjeta(e, p)));
     cont.appendChild(sec);
@@ -658,8 +678,7 @@ function pintarListo(codigo, tot, pedido, resumen){
     aplicarCatalogo(await cargarStock());
     $('#estado').remove();
     if (ajustarCarritoAlStock()) toast('Ajustamos tu pedido al stock actual');
-    pintarPromos(); pintarGrilla(); pintarBarra();
-    $('#collage').innerHTML = ESTILOS.filter(e => e.fotos[0]).slice(0, 3).map(e => `<img src="${esc(foto(e.fotos[0]))}" alt="">`).join('');
+    pintarEncabezado(); pintarGrilla(); pintarBarra();
   } catch (e) {
     $('#estado').textContent = 'No pudimos cargar el stock. Recarga la página en un momento.';
   }
