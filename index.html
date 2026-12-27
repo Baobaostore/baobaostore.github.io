@@ -6,6 +6,16 @@
 <title>Bao Bao Store · Pantalones navideños</title>
 <meta name="description" content="Elige tu pantalón navideño, tu talla y haz tu pedido en un minuto. Envío por Shalom a todo el Perú.">
 <meta name="theme-color" content="#192743">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bao Bao Store">
+<meta property="og:title" content="Bao Bao Store · Elige tu estilo y pídelo en un minuto">
+<meta property="og:description" content="Pantalones a S/ 22, o 3 o más a S/ 20 c/u. Paga con Yape y te lo enviamos por Shalom a todo el Perú.">
+<meta property="og:url" content="https://baobaostore.github.io/">
+<meta property="og:image" content="https://baobaostore.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo_corto_isotipo_navy_transparente.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +40,7 @@ header{background:var(--navy);color:var(--cream)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
 .bar img{height:38px;width:auto}
 .bar a{color:var(--cream);font:600 14px/1 Inter;text-decoration:none;border:1.5px solid rgba(244,244,233,.5);padding:9px 14px;border-radius:999px}
-.hero{padding:26px 0 34px}
+.hero{padding-top:26px;padding-bottom:34px}
 .eyebrow{font:700 12px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
 .hero h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(36px,8vw,60px);line-height:.98;letter-spacing:-.02em;margin:12px 0 14px;text-wrap:balance}
 .hero p{color:#c9cdd6;max-width:34em;font-size:17px}
@@ -54,9 +64,13 @@ main{padding:28px 0 20px}
 .gal .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gal .track::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
-.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
-.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.3)}
-.dots i.on{background:#fff}
+.dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(25,39,67,.5);padding:6px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.dots i{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.5);transition:width .2s,background .2s}
+.dots i.on{background:#fff;width:20px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--navy);font:700 20px/1 Inter;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(25,39,67,.25);transition:opacity .2s}
+.nav.prev{left:10px}.nav.next{right:10px}
+.nav:disabled{opacity:0;pointer-events:none}
+.cnt{position:absolute;top:12px;right:12px;background:rgba(25,39,67,.6);color:#fff;font:600 12px/1 Inter;padding:6px 9px;border-radius:999px}
 .badge{position:absolute;top:12px;left:12px;background:var(--terra);color:var(--cream);font:700 12px/1 Inter;letter-spacing:.06em;padding:7px 10px;border-radius:999px}
 .badge.out{background:var(--navy)}
 .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -83,11 +97,21 @@ main{padding:28px 0 20px}
 .size:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
 .add{margin-top:auto;background:var(--terra);color:var(--cream);font:700 15px/1 Inter;padding:14px;border-radius:10px;transition:.15s}
 .add:hover:not(:disabled){background:var(--terra-d)}
-.add:disabled{background:#d9cfc6;cursor:not-allowed}
+.add:disabled{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px #b9bccb;cursor:default}
+.add.out{box-shadow:none;background:#ecebe4;color:var(--muted)}
+.add.ok{background:var(--ok);color:#fff}
+.incart{font:600 13px/1.3 Inter;color:var(--ok);margin-top:-4px}
 
 .help{margin:34px 0 0;padding:20px;border:1.5px dashed var(--piedra);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;font-size:15px}
 .help a{color:var(--navy);font-weight:700}
-footer{padding:28px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+footer{margin-top:40px;background:var(--navy);color:#c9cdd6;font-size:14px}
+.foot-in{padding:32px 18px 28px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.foot-in .iso{width:58px;height:auto;filter:brightness(0) invert(.95)}
+.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.soc a{color:var(--cream);text-decoration:none;font:600 14px/1 Inter;border:1.5px solid rgba(244,244,233,.35);padding:10px 14px;border-radius:999px}
+.soc a:hover{border-color:var(--terra);color:#fff}
+.how{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+.foot-in small{color:#8e94a6;font-size:12px}
 
 /* ── Barra del carrito ── */
 .cartbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(244,244,233,.95) 30%);pointer-events:none;z-index:20}
@@ -147,8 +171,18 @@ form{display:flex;flex-direction:column;gap:14px}
 .mini{display:inline-block;margin-top:6px;font:700 13px/1 Inter;border:1.5px solid var(--navy);border-radius:999px;padding:8px 12px}
 .wa{display:flex;justify-content:center;gap:8px;background:#1f8f4e;color:#fff;font:700 16px/1 Inter;padding:15px;border-radius:999px;text-decoration:none;margin-top:8px}
 
-.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-150%);background:var(--navy);color:var(--cream);font:600 14px/1.3 Inter;padding:12px 18px;border-radius:999px;z-index:50;transition:transform .25s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:transform .25s,opacity .25s;background:var(--navy);color:var(--cream);font:600 14px/1.3 Inter;padding:12px 18px;border-radius:999px;z-index:50;transition:transform .25s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media (max-width:600px){
+  .bar{height:56px}.bar img{height:32px}.bar a{padding:8px 12px;font-size:13px}
+  .hero{padding-top:12px;padding-bottom:18px}
+  .eyebrow{font-size:10.5px;letter-spacing:.14em}
+  .hero h1{font-size:31px;margin:8px 0 6px}
+  .hero p{display:none}
+  .promo{margin-top:12px}.promo-i{font-size:13.5px;padding:8px 14px 8px 8px}
+  .steps{margin-top:10px;gap:6px}.steps span{font-size:12px;padding:7px 10px}
+  main{padding-top:18px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -178,7 +212,18 @@ form{display:flex;flex-direction:column;gap:14px}
     <a id="helpWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a>
   </div>
 </main>
-<footer>Bao Bao Store · Envío por Shalom a todo el Perú</footer>
+<footer>
+  <div class="wrap foot-in">
+    <img class="iso" src="img/logo_corto_isotipo_navy_transparente.png" alt="Bao Bao Store" width="58" height="30">
+    <div class="soc">
+      <a href="https://www.instagram.com/baobaostoreperu" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@baobaostoreperu" target="_blank" rel="noopener">TikTok</a>
+      <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <ul class="how"><li>💳 Pago con Yape o Plin</li><li>📦 Envío por Shalom a todo el Perú</li><li>💬 Te confirmamos por WhatsApp</li></ul>
+    <small>@baobaostoreperu · © 2026 Bao Bao Store</small>
+  </div>
+</footer>
 
 <div id="cartbar" class="cartbar"><button id="openCart" type="button" aria-haspopup="dialog">
   <span><span class="count" id="cartCount">0</span>Ver mi pedido</span><span id="cartTotal">S/ 0</span>
@@ -206,7 +251,7 @@ const CONFIG = {
 };
 /* Los productos, estilos, fotos, precios y promos se manejan desde la pestaña "Stock" del Sheet. */
 
-const POCO = 3; // desde cuántas unidades mostrar "¡Quedan X!"
+const POCO = 2; // desde cuántas unidades mostrar "¡Queda 1!" / "¡Quedan 2!"
 
 /* Catálogo de ejemplo para el modo demo (mismo formato que manda el Sheet). */
 const DEMO = {
@@ -310,7 +355,10 @@ function tarjeta(e, p){
       <div class="track" tabindex="0" aria-label="Fotos de ${esc(e.nombre)}">
         ${fotos.map((f,i) => `<img src="${esc(foto(f))}" alt="${esc(p.nombre + ' ' + e.nombre)}, foto ${i+1}" loading="lazy" width="900" height="1200">`).join('') || '<div class="nofoto">Bao Bao</div>'}
       </div>
-      ${fotos.length > 1 ? `<div class="dots">${fotos.map((_,i) => `<i class="${i?'':'on'}"></i>`).join('')}</div>` : ''}
+      ${fotos.length > 1 ? `<div class="dots" aria-hidden="true">${fotos.map((_,i) => `<i class="${i?'':'on'}"></i>`).join('')}</div>
+        <button class="nav prev" type="button" aria-label="Foto anterior" disabled>‹</button>
+        <button class="nav next" type="button" aria-label="Foto siguiente">›</button>
+        <span class="cnt" aria-hidden="true">1/${fotos.length}</span>` : ''}
       <span class="badge" hidden></span>
     </div>
     <div class="info">
@@ -318,14 +366,22 @@ function tarjeta(e, p){
       ${e.desc ? `<p class="desc">${esc(e.desc)}</p>` : ''}
       <span class="lbl">${e.tallas.length > 1 ? 'Elige tu talla' : 'Talla'}</span>
       <div class="sizes" role="group" aria-label="Talla" style="grid-template-columns:repeat(${Math.min(Math.max(e.tallas.length,1),4)},1fr)"></div>
+      <p class="incart" hidden></p>
       <button class="add" type="button"></button>
     </div>`;
   const track = card.querySelector('.track'), dots = card.querySelectorAll('.dots i');
+  const prev = card.querySelector('.nav.prev'), next = card.querySelector('.nav.next'), cnt = card.querySelector('.cnt');
   track.addEventListener('scroll', () => {
     const i = Math.round(track.scrollLeft / track.clientWidth);
     dots.forEach((d,k) => d.classList.toggle('on', k === i));
+    if (cnt) cnt.textContent = (i + 1) + '/' + fotos.length;
+    if (prev){ prev.disabled = i <= 0; next.disabled = i >= fotos.length - 1; }
   }, { passive:true });
-  const sizes = card.querySelector('.sizes'), add = card.querySelector('.add'), badge = card.querySelector('.badge');
+  if (prev){
+    prev.onclick = () => track.scrollBy({ left:-track.clientWidth, behavior:'smooth' });
+    next.onclick = () => track.scrollBy({ left:track.clientWidth, behavior:'smooth' });
+  }
+  const sizes = card.querySelector('.sizes'), add = card.querySelector('.add'), badge = card.querySelector('.badge'), incart = card.querySelector('.incart');
   const refrescar = () => {
     const st = STOCK[e.id] || {};
     const totalSt = e.tallas.reduce((s,t) => s + (st[t.talla] || 0), 0);
@@ -339,15 +395,20 @@ function tarjeta(e, p){
       b.type = 'button'; b.className = 'size' + (q > 0 && q <= POCO ? ' low' : '');
       b.disabled = q <= 0;
       b.setAttribute('aria-pressed', elegida[e.id] === t && q > 0);
-      b.innerHTML = `<b>${esc(t)}</b><small>${(st[t] || 0) <= 0 ? 'Agotada' : q <= 0 ? 'En tu pedido' : q <= POCO ? '¡Quedan ' + q + '!' : 'Disponible'}</small>`;
+      b.innerHTML = `<b>${esc(t)}</b><small>${(st[t] || 0) <= 0 ? 'Agotada' : q <= 0 ? 'En tu pedido' : q <= POCO ? (q === 1 ? '¡Queda 1!' : '¡Quedan ' + q + '!') : 'Disponible'}</small>`;
       b.onclick = () => { elegida[e.id] = t; refrescar(); };
       sizes.appendChild(b);
     });
     if (e.tallas.length === 1 && libre(e.id, e.tallas[0].talla) > 0) elegida[e.id] = e.tallas[0].talla;
     if (elegida[e.id] && libre(e.id, elegida[e.id]) <= 0) delete elegida[e.id];
     const t = elegida[e.id];
+    const enPed = e.tallas.map(x => [x.talla, enCarrito(e.id, x.talla)]).filter(x => x[1] > 0);
+    incart.hidden = !enPed.length;
+    incart.textContent = '✓ En tu pedido: ' + enPed.map(([tl,c]) => (e.tallas.length > 1 ? tl + ' ' : '') + '×' + c).join(' · ');
+    if (card._ok) return;
     add.disabled = !t;
-    add.textContent = totalSt === 0 ? 'Agotado' : !t ? 'Elige una talla' : e.tallas.length === 1 ? 'Agregar al pedido' : `Agregar talla ${t}`;
+    add.className = 'add' + (totalSt === 0 ? ' out' : '');
+    add.textContent = totalSt === 0 ? 'Agotado' : !t ? 'Elige una talla ↑' : e.tallas.length === 1 ? 'Agregar al pedido' : `Agregar talla ${t}`;
   };
   add.onclick = () => {
     const t = elegida[e.id];
@@ -355,6 +416,8 @@ function tarjeta(e, p){
     const l = carrito.find(x => x.id === e.id && x.talla === t);
     l ? l.cant++ : carrito.push({ id:e.id, talla:t, cant:1 });
     guardarCarrito(); delete elegida[e.id];
+    card._ok = true; add.disabled = false; add.className = 'add ok'; add.textContent = '✓ ¡Agregado a tu pedido!';
+    clearTimeout(card._t); card._t = setTimeout(() => { card._ok = false; refrescar(); }, 1600);
     refrescar(); pintarBarra();
     toast(p.promo && unidadesDe(p.nombre) === p.promo.desde
       ? `🎉 ¡Promo activada! ${esc(p.nombre)} a ${sol(p.promo.precio)} c/u`
@@ -510,13 +573,13 @@ function pintarListo(codigo, tot, pedido, resumen){
     </ol>
     ${wa ? `<a class="wa" href="${wa}" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>` : ''}`;
   const c = $('#copyYape');
-  if (c) c.onclick = () => navigator.clipboard.writeText(CONFIG.YAPE_NUMERO.replace(/\s/g,'')).then(() => toast('Número copiado'));
+  if (c) c.onclick = () => navigator.clipboard.writeText(CONFIG.YAPE_NUMERO.replace(/\s/g,'')).then(() => { c.textContent = '¡Copiado! ✓'; setTimeout(() => { c.textContent = 'Copiar número'; }, 2000); });
 }
 
 /* ── Inicio ── */
 (async function(){
   const wa = waLink('Hola Bao Bao 🎄 Tengo una consulta sobre sus productos.');
-  ['#topWa','#helpWa'].forEach(s => { if (wa) $(s).href = wa; else $(s).style.display = 'none'; });
+  ['#topWa','#helpWa','#footWa'].forEach(s => { if (wa) $(s).href = wa; else $(s).style.display = 'none'; });
   try {
     aplicarCatalogo(await cargarStock());
     $('#estado').remove();
