@@ -183,6 +183,48 @@ form{display:flex;flex-direction:column;gap:14px}
   .steps{margin-top:10px;gap:6px}.steps span{font-size:12px;padding:7px 10px}
   main{padding-top:18px}
 }
+/* ── Completar la promo desde el carrito ── */
+.upsell{background:#fff;border-radius:12px;padding:12px 12px 10px}
+.upsell h5{font:700 14px/1.3 Inter;margin-bottom:10px}
+.upsell h5 span{color:var(--terra-d)}
+.ups{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.up{flex:0 0 116px;scroll-snap-align:start}
+.up img,.up .nofoto{width:116px;height:145px;object-fit:cover;border-radius:10px}
+.up b{display:block;font:700 13px/1.2 Inter;margin:6px 0 6px}
+.up .ch{display:flex;gap:4px;flex-wrap:wrap}
+.up .ch button{font:700 12px/1 Inter;border:1.5px solid var(--navy);border-radius:999px;padding:7px 10px;color:var(--navy);background:#fff}
+.up .ch button:hover{background:var(--navy);color:var(--cream)}
+
+/* ── Collage del encabezado (computadora) ── */
+.collage{display:none}
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .collage{display:flex;gap:14px;justify-content:flex-end;align-items:center}
+  .collage img{width:150px;height:200px;object-fit:cover;border-radius:16px;box-shadow:0 14px 32px rgba(0,0,0,.35)}
+  .collage img:nth-child(odd){transform:translateY(18px) rotate(-2deg)}
+  .collage img:nth-child(2){transform:translateY(-22px) rotate(2deg)}
+}
+
+/* ── Celular: 2 estilos por fila ── */
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card{border-radius:12px}
+  .info{padding:10px 10px 12px;gap:8px}
+  .name{flex-direction:column;align-items:flex-start;gap:3px}
+  .name h3{font-size:17px}
+  .price{text-align:left;font-size:15px}
+  .price small{font-size:10.5px;margin-top:2px}
+  .desc,.lbl,.nav,.cnt{display:none}
+  .sizes{gap:5px}
+  .size{padding:8px 2px 7px;border-radius:8px}
+  .size b{font-size:14px}
+  .size small{font-size:9.5px;min-height:0;margin-top:3px}
+  .size:not(.low) small{display:none}
+  .add{padding:11px 6px;font-size:13.5px;border-radius:9px}
+  .incart{font-size:11.5px;margin-top:-2px}
+  .badge{top:8px;left:8px;font-size:10px;padding:5px 8px}
+  .dots{bottom:8px;padding:4px 7px;gap:4px}.dots i{width:6px;height:6px}.dots i.on{width:14px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -196,11 +238,14 @@ form{display:flex;flex-direction:column;gap:14px}
     <a id="topWa" href="#" target="_blank" rel="noopener">¿Dudas? WhatsApp</a>
   </div>
   <div class="wrap hero">
+   <div class="hero-txt">
     <div class="eyebrow">Liquidación post-Navidad · Últimas unidades</div>
     <h1>Liquidación post‑Navidad: quedan las últimas.</h1>
-    <p>Cerramos la temporada con lo que queda en stock. Elige tu estilo, págalo con Yape y te lo enviamos por Shalom a todo el Perú (aprox. S/ 9).</p>
+    <p>Cerramos la temporada con lo que queda en stock. Elige tu estilo, págalo con Yape y te lo enviamos por Shalom a todo el Perú (aprox.&nbsp;S/&nbsp;9).</p>
     <div id="promo" class="promo" hidden></div>
     <div class="steps"><span><b>1</b>Elige estilo y talla</span><span><b>2</b>Deja tus datos</span><span><b>3</b>Yapea y listo</span></div>
+   </div>
+   <div class="collage" id="collage" aria-hidden="true"></div>
   </div>
 </header>
 
@@ -220,7 +265,7 @@ form{display:flex;flex-direction:column;gap:14px}
       <a href="https://www.tiktok.com/@baobaostoreperu" target="_blank" rel="noopener">TikTok</a>
       <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <ul class="how"><li>💳 Pago con Yape o Plin</li><li>📦 Envío Shalom a todo el Perú (aprox. S/ 9)</li><li>💬 Te confirmamos por WhatsApp</li></ul>
+    <ul class="how"><li>💳 Pago con Yape o Plin</li><li>📦 Envío Shalom a todo el Perú (aprox.&nbsp;S/&nbsp;9)</li><li>💬 Te confirmamos por WhatsApp</li></ul>
     <small>@baobaostoreperu · © 2026 Bao Bao Store</small>
   </div>
 </footer>
@@ -253,6 +298,7 @@ const CONFIG = {
 };
 /* Los productos, estilos, fotos, precios y promos se manejan desde la pestaña "Stock" del Sheet. */
 
+const compacto = () => matchMedia('(max-width:600px)').matches;
 const POCO = 2; // desde cuántas unidades mostrar "¡Queda 1!" / "¡Quedan 2!"
 
 /* Catálogo de ejemplo para el modo demo (mismo formato que manda el Sheet). */
@@ -397,7 +443,7 @@ function tarjeta(e, p){
       b.type = 'button'; b.className = 'size' + (q > 0 && q <= POCO ? ' low' : '');
       b.disabled = q <= 0;
       b.setAttribute('aria-pressed', elegida[e.id] === t && q > 0);
-      b.innerHTML = `<b>${esc(t)}</b><small>${(st[t] || 0) <= 0 ? 'Agotada' : q <= 0 ? 'En tu pedido' : q <= POCO ? (q === 1 ? '¡Queda 1!' : '¡Quedan ' + q + '!') : 'Disponible'}</small>`;
+      b.innerHTML = `<b>${esc(t)}</b><small>${(st[t] || 0) <= 0 ? 'Agotada' : q <= 0 ? 'En tu pedido' : q <= POCO ? (compacto() ? 'solo ' + q : q === 1 ? '¡Queda 1!' : '¡Quedan ' + q + '!') : 'Disponible'}</small>`;
       b.onclick = () => { elegida[e.id] = t; refrescar(); };
       sizes.appendChild(b);
     });
@@ -410,7 +456,7 @@ function tarjeta(e, p){
     if (card._ok) return;
     add.disabled = !t;
     add.className = 'add' + (totalSt === 0 ? ' out' : '');
-    add.textContent = totalSt === 0 ? 'Agotado' : !t ? 'Elige una talla ↑' : e.tallas.length === 1 ? 'Agregar al pedido' : `Agregar talla ${t}`;
+    add.textContent = totalSt === 0 ? 'Agotado' : !t ? (compacto() ? 'Elige talla ↑' : 'Elige una talla ↑') : e.tallas.length === 1 ? (compacto() ? 'Agregar' : 'Agregar al pedido') : (compacto() ? `Agregar ${t}` : `Agregar talla ${t}`);
   };
   add.onclick = () => {
     const t = elegida[e.id];
@@ -418,7 +464,7 @@ function tarjeta(e, p){
     const l = carrito.find(x => x.id === e.id && x.talla === t);
     l ? l.cant++ : carrito.push({ id:e.id, talla:t, cant:1 });
     guardarCarrito(); delete elegida[e.id];
-    card._ok = true; add.disabled = false; add.className = 'add ok'; add.textContent = '✓ ¡Agregado a tu pedido!';
+    card._ok = true; add.disabled = false; add.className = 'add ok'; add.textContent = compacto() ? '✓ ¡Agregado!' : '✓ ¡Agregado a tu pedido!';
     clearTimeout(card._t); card._t = setTimeout(() => { card._ok = false; refrescar(); }, 1600);
     refrescar(); pintarBarra();
     toast(p.promo && unidadesDe(p.nombre) === p.promo.desde
@@ -458,6 +504,24 @@ function nudges(){
   }).join('');
 }
 
+/** Fila "Completa tu promo": otros estilos con stock, para agregar sin cerrar el carrito. */
+function upsell(){
+  return enCarritoProds().map(prod => {
+    const p = PRODUCTOS[prod]; if (!p || !p.promo) return '';
+    const falta = p.promo.desde - unidadesDe(prod);
+    if (falta <= 0) return '';
+    const items = ESTILOS.filter(e => e.producto === prod)
+      .map(e => ({ e, tallas: e.tallas.map(t => t.talla).filter(t => libre(e.id, t) > 0), ya: carrito.some(l => l.id === e.id) }))
+      .filter(x => x.tallas.length)
+      .sort((a, b) => a.ya - b.ya);
+    if (!items.length) return '';
+    return `<div class="upsell"><h5>Agrégalos aquí mismo 👇 <span>(faltan ${falta})</span></h5><div class="ups">${
+      items.map(({ e, tallas }) => `<div class="up">${e.fotos[0] ? `<img src="${esc(foto(e.fotos[0]))}" alt="" loading="lazy">` : '<span class="nofoto">BB</span>'}
+        <b>${esc(e.nombre)}</b><div class="ch">${tallas.map(t => `<button type="button" data-id="${esc(e.id)}" data-t="${esc(t)}" aria-label="Agregar ${esc(e.nombre)}${e.tallas.length > 1 ? ' talla ' + esc(t) : ''}">+ ${e.tallas.length > 1 ? esc(t) : 'Agregar'}</button>`).join('')}</div></div>`).join('')
+    }</div></div>`;
+  }).join('');
+}
+
 function pintarPedido(error){
   $('#dlgTitle').textContent = 'Tu pedido';
   const body = $('#sheetBody');
@@ -467,6 +531,7 @@ function pintarPedido(error){
   body.innerHTML = `
     <div id="lineas" style="display:flex;flex-direction:column;gap:8px"></div>
     ${nudges()}
+    ${upsell()}
     <div class="total"><span>Total<small>${CONFIG.ENVIO_APROX ? `+ envío Shalom aprox. ${sol(CONFIG.ENVIO_APROX)} a todo el Perú. Te confirmamos el monto exacto por WhatsApp.` : "El costo del envío Shalom te lo confirmamos por WhatsApp."}</small></span><span>${tot < normal ? `<s>${sol(normal)}</s>` : ''}${sol(tot)}</span></div>
     <form id="form" novalidate>
       <div class="f"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="80" required value=""></div>
@@ -484,6 +549,13 @@ function pintarPedido(error){
       <button class="go" type="submit" id="go">Hacer mi pedido · ${sol(tot)}</button>
     </form>`;
   pintarLineas();
+  body.querySelectorAll('.up [data-id]').forEach(b => b.onclick = () => {
+    const id = b.dataset.id, t = b.dataset.t;
+    if (libre(id, t) <= 0) return;
+    const l = carrito.find(x => x.id === id && x.talla === t);
+    l ? l.cant++ : carrito.push({ id, talla:t, cant:1 });
+    guardarCarrito(); pintarBarra(); pintarPedido();
+  });
   const f = $('#form');
   f.nombre.value = datos.nombre; f.whatsapp.value = datos.whatsapp; f.correo.value = datos.correo; f.ciudad.value = datos.ciudad; f.notas.value = datos.notas;
   f.querySelector(`input[name=entrega][value="${datos.entrega}"]`).checked = true;
@@ -587,6 +659,7 @@ function pintarListo(codigo, tot, pedido, resumen){
     $('#estado').remove();
     if (ajustarCarritoAlStock()) toast('Ajustamos tu pedido al stock actual');
     pintarPromos(); pintarGrilla(); pintarBarra();
+    $('#collage').innerHTML = ESTILOS.filter(e => e.fotos[0]).slice(0, 3).map(e => `<img src="${esc(foto(e.fotos[0]))}" alt="">`).join('');
   } catch (e) {
     $('#estado').textContent = 'No pudimos cargar el stock. Recarga la página en un momento.';
   }
