@@ -463,7 +463,8 @@ function tarjeta(e, p){
   const refrescar = () => {
     const st = STOCK[e.id] || {};
     const totalSt = e.tallas.reduce((s,t) => s + (st[t.talla] || 0), 0);
-    const pocas = e.tallas.some(({ talla }) => (st[talla] || 0) > 0 && (st[talla] || 0) <= POCO);
+    // "Últimas": alguna talla con 1 o 2 libres (igual que el aviso "Solo N" de las tallas, descontando tu carrito).
+    const pocas = e.tallas.some(({ talla }) => { const q = libre(e.id, talla); return q > 0 && q <= POCO; });
     badge.hidden = !(totalSt === 0 || pocas);
     badge.textContent = totalSt === 0 ? 'Agotado' : 'Últimas';
     sizes.innerHTML = '';
