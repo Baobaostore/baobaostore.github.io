@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bao Bao Store · Pantalones navideños</title>
-<meta name="description" content="Elige tu pantalón navideño, tu talla y haz tu pedido en un minuto. Envío por Shalom a todo el Perú.">
+<title>Bao Bao Store · Liquidación post-Navidad</title>
+<meta name="description" content="Liquidación post-Navidad: últimas unidades de pantalones Bao Bao. Pide en un minuto, paga con Yape y te lo enviamos por Shalom a todo el Perú.">
 <meta name="theme-color" content="#192743">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bao Bao Store">
-<meta property="og:title" content="Bao Bao Store · Elige tu estilo y pídelo en un minuto">
-<meta property="og:description" content="Pantalones a S/ 22, o 3 o más a S/ 20 c/u. Paga con Yape y te lo enviamos por Shalom a todo el Perú.">
+<meta property="og:title" content="Bao Bao Store · Liquidación post-Navidad 🎄">
+<meta property="og:description" content="Últimas unidades de la temporada. 3 o más a S/ 20 c/u, paga con Yape y envío Shalom aprox. S/ 9 a todo el Perú.">
 <meta property="og:url" content="https://baobaostore.github.io/">
 <meta property="og:image" content="https://baobaostore.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -196,9 +196,9 @@ form{display:flex;flex-direction:column;gap:14px}
     <a id="topWa" href="#" target="_blank" rel="noopener">¿Dudas? WhatsApp</a>
   </div>
   <div class="wrap hero">
-    <div class="eyebrow">Bao Bao Store · Envío a todo el Perú</div>
-    <h1>Elige tu estilo y pídelo en un minuto.</h1>
-    <p>Mira qué tallas quedan, arma tu pedido y págalo con Yape. Enviamos por Shalom a todo el Perú.</p>
+    <div class="eyebrow">Liquidación post-Navidad · Últimas unidades</div>
+    <h1>Liquidación post‑Navidad: quedan las últimas.</h1>
+    <p>Cerramos la temporada con lo que queda en stock. Elige tu estilo, págalo con Yape y te lo enviamos por Shalom a todo el Perú (aprox. S/ 9).</p>
     <div id="promo" class="promo" hidden></div>
     <div class="steps"><span><b>1</b>Elige estilo y talla</span><span><b>2</b>Deja tus datos</span><span><b>3</b>Yapea y listo</span></div>
   </div>
@@ -220,7 +220,7 @@ form{display:flex;flex-direction:column;gap:14px}
       <a href="https://www.tiktok.com/@baobaostoreperu" target="_blank" rel="noopener">TikTok</a>
       <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <ul class="how"><li>💳 Pago con Yape o Plin</li><li>📦 Envío por Shalom a todo el Perú</li><li>💬 Te confirmamos por WhatsApp</li></ul>
+    <ul class="how"><li>💳 Pago con Yape o Plin</li><li>📦 Envío Shalom a todo el Perú (aprox. S/ 9)</li><li>💬 Te confirmamos por WhatsApp</li></ul>
     <small>@baobaostoreperu · © 2026 Bao Bao Store</small>
   </div>
 </footer>
@@ -248,6 +248,8 @@ const CONFIG = {
   // Datos para pagar con Yape / Plin
   YAPE_NUMERO: '910 299 254',
   YAPE_NOMBRE: 'Ross Carpio',
+  // Costo aproximado del envío por Shalom (2 a 3 prendas). Vacío = no se muestra.
+  ENVIO_APROX: 9,
 };
 /* Los productos, estilos, fotos, precios y promos se manejan desde la pestaña "Stock" del Sheet. */
 
@@ -465,14 +467,14 @@ function pintarPedido(error){
   body.innerHTML = `
     <div id="lineas" style="display:flex;flex-direction:column;gap:8px"></div>
     ${nudges()}
-    <div class="total"><span>Total<small>El costo del envío Shalom te lo confirmamos por WhatsApp.</small></span><span>${tot < normal ? `<s>${sol(normal)}</s>` : ''}${sol(tot)}</span></div>
+    <div class="total"><span>Total<small>${CONFIG.ENVIO_APROX ? `+ envío Shalom aprox. ${sol(CONFIG.ENVIO_APROX)} a todo el Perú. Te confirmamos el monto exacto por WhatsApp.` : "El costo del envío Shalom te lo confirmamos por WhatsApp."}</small></span><span>${tot < normal ? `<s>${sol(normal)}</s>` : ''}${sol(tot)}</span></div>
     <form id="form" novalidate>
       <div class="f"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="80" required value=""></div>
       <div class="f"><label for="whatsapp">Tu WhatsApp</label><div class="tel"><span>+51</span><input id="whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="987 654 321" required></div>
         <p class="hint">Por aquí te confirmamos el pedido y el envío.</p></div>
       <div class="f"><label for="correo">Tu correo</label><input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nombre@gmail.com" required></div>
       <div class="f"><label>¿Cómo lo recibes?</label><div class="opts">
-        <label class="opt"><input type="radio" name="entrega" value="Envío por Shalom"><span><b>Envío por Shalom</b><small>A cualquier agencia del Perú.</small></span></label>
+        <label class="opt"><input type="radio" name="entrega" value="Envío por Shalom"><span><b>Envío por Shalom</b><small>A cualquier agencia del Perú${CONFIG.ENVIO_APROX ? " · aprox. " + sol(CONFIG.ENVIO_APROX) : ""}.</small></span></label>
         <label class="opt"><input type="radio" name="entrega" value="Coordinar por WhatsApp"><span><b>Coordinar por WhatsApp</b><small>Recojo o entrega que acordamos contigo.</small></span></label>
       </div></div>
       <div class="f" id="fCiudad"><label for="ciudad">Ciudad y agencia Shalom</label><input id="ciudad" name="ciudad" maxlength="120" placeholder="Ej: Arequipa, agencia Av. Ejército"></div>
