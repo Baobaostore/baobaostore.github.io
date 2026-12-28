@@ -6,6 +6,7 @@
 <title>Bao Bao Store · Tienda online</title>
 <meta name="google-site-verification" content="BgnayMvqi_ahtMNFET5A6KHfCz84UzEIG03L09gGqDA" />
 <meta name="description" content="Elige tu estilo y tu talla, pide en un minuto y paga con Yape. Enviamos por Shalom a todo el Perú.">
+<link rel="canonical" href="https://baobaostore.github.io/">
 <meta name="theme-color" content="#192743">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bao Bao Store">
@@ -17,6 +18,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_PE">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"OnlineStore","@id":"https://baobaostore.github.io/#tienda","name":"Bao Bao Store","url":"https://baobaostore.github.io/","logo":"https://baobaostore.github.io/img/apple-touch-icon.png","image":"https://baobaostore.github.io/img/og.jpg","telephone":"+51937520599","areaServed":{"@type":"Country","name":"Perú"},"sameAs":["https://www.instagram.com/baobaostoreperu","https://www.tiktok.com/@baobaostoreperu"]},
+{"@type":"WebSite","name":"Bao Bao Store","url":"https://baobaostore.github.io/","inLanguage":"es-PE","publisher":{"@id":"https://baobaostore.github.io/#tienda"}}
+]}
+</script>
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -449,7 +456,23 @@ const colorDe = e => (e.nombre.trim().split(/\s+/).pop() || '').toLowerCase();
 const PUNTOS = { rojo:'#C8342E', rosa:'#E58FB0', verde:'#8DBB2E', gris:'#9EA3AB', plomo:'#7D838C', negro:'#222222', blanco:'#FFFFFF', azul:'#3A63B8', celeste:'#8EC5E8', morado:'#7B4FA6', lila:'#B9A0D9', amarillo:'#F2C230', naranja:'#E8833A', beige:'#D9C7A7', marron:'#7A5232', 'marrón':'#7A5232', crema:'#F1EBD9', vino:'#7A1F2B', guinda:'#7A1F2B' };
 const TONOS = { rojo:'#F3DCD6', rosa:'#F6E1E8', verde:'#E4EDCF', gris:'#E5E6E8', plomo:'#E2E3E5', azul:'#DDE5F3', celeste:'#E1EEF7', morado:'#E9E0F1', lila:'#EEE7F6', amarillo:'#F7EDCB', naranja:'#F7E2D1', negro:'#E3E3E3', blanco:'#F1F1EE', beige:'#F0E8DA', crema:'#F3EFE3', vino:'#EFDADC', guinda:'#EFDADC' };
 
+/** Ficha de productos para Google: nombre, fotos, precio y stock, siempre con lo que dice el Sheet.
+    Va por color, sin el modelo: las telas no tienen licencia de los personajes. */
+function pintarFicha(){
+  if (!CONFIG.SCRIPT_URL) return;
+  const base = 'https://baobaostore.github.io/';
+  let s = $('#fichaProductos');
+  if (!s){ s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'fichaProductos'; document.head.append(s); }
+  s.textContent = JSON.stringify({ '@context':'https://schema.org', '@graph': ESTILOS.map(e => ({
+    '@type':'Product', name: e.producto + ' color ' + colorDe(e), sku: e.id, description: e.desc || undefined,
+    image: e.fotos.map(f => new URL(foto(f), base).href),
+    offers: { '@type':'Offer', url: base, priceCurrency:'PEN', price: PRODUCTOS[e.producto].precio,
+      availability: 'https://schema.org/' + (e.tallas.some(t => t.disp > 0) ? 'InStock' : 'OutOfStock') },
+  })) });
+}
+
 function pintarGrilla(){
+  pintarFicha();
   const cont = $('#grid');
   cont.innerHTML = '';
   Object.values(PRODUCTOS).forEach(p => {
